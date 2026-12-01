@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111827">
+    <title>Panel de socios | Gymapp</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="panel.html" aria-label="Gymapp, panel de socios">
+            <span class="brand-mark" aria-hidden="true">G</span>
+            <span>gymapp</span>
+        </a>
+        <a class="button button-quiet" href="login.html">Cerrar sesión</a>
+    </header>
+
+    <main class="dashboard">
+        <section class="page-heading" aria-labelledby="page-title">
+            <div>
+                <p class="eyebrow">ADMINISTRACIÓN</p>
+                <h1 id="page-title">Panel de socios</h1>
+                <p>Registra y consulta la información de tu comunidad.</p>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <section class="panel-card" aria-labelledby="registration-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">NUEVO REGISTRO</p>
+                        <h2 id="registration-title">Inscribir un socio</h2>
+                    </div>
+                </div>
+
+                <form class="form-stack" method="post">
+                    <div class="form-field">
+                        <label for="member-name">Nombre completo</label>
+                        <input
+                            id="member-name"
+                            name="name"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Ej. Alex Rivera"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="member-email">Correo electrónico</label>
+                        <input
+                            id="member-email"
+                            name="email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="alex@ejemplo.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="member-phone">Teléfono</label>
+                        <input
+                            id="member-phone"
+                            name="phone"
+                            type="tel"
+                            autocomplete="tel"
+                            placeholder="+34 600 000 000"
+                        >
+                    </div>
+
+                    <div class="form-field">
+                        <label for="membership">Plan de membresía</label>
+                        <select id="membership" name="membership" required>
+                            <option value="" selected disabled>Selecciona un plan</option>
+                            <option value="mensual">Mensual</option>
+                            <option value="trimestral">Trimestral</option>
+                            <option value="anual">Anual</option>
+                        </select>
+                    </div>
+
+                    <button class="button button-primary button-full" type="submit">
+                        Inscribir socio
+                    </button>
+                </form>
+            </section>
+
+            <section class="panel-card members-card" aria-labelledby="members-title">
+                <div class="section-heading section-heading-row">
+                    <div>
+                        <p class="eyebrow">DIRECTORIO</p>
+                        <h2 id="members-title">Lista de socios</h2>
+                    </div>
+                    <span class="count-badge">0 socios</span>
+                </div>
+
+                <div class="members-list" aria-live="polite">
+                    <div class="empty-state">
+                        <span class="empty-state-icon" aria-hidden="true">＋</span>
+                        <h3>Aún no hay socios</h3>
+                        <p>Cuando inscribas a alguien, su información aparecerá aquí.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
