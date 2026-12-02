@@ -276,12 +276,36 @@ h2 {
 }
 
 .members-list {
-    display: grid;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-height: 300px;
-    place-items: center;
     border: 1px dashed #dce2ec;
     border-radius: 14px;
     background: #fbfcfe;
+}
+
+.member-entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #e8ebf1;
+}
+
+.member-entry:last-child {
+    border-bottom: 0;
+}
+
+.member-entry p {
+    margin: 4px 0 0;
+    color: var(--color-muted);
+    font-size: 13px;
+}
+
+.member-entry button {
+    flex-shrink: 0;
 }
 
 .empty-state {
