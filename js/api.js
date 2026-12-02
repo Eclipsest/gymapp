@@ -28,6 +28,7 @@ export async function createMember(member) {
     return await response.json();
 }
 
+
 // Eliminar un miembro
 export async function deleteMember(id) {
     const response = await fetch(`${API_URL}/${id}`, {
