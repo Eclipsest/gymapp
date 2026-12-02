@@ -41,11 +41,11 @@ function renderMembers(members) {
         name.textContent = member.name;
         details.append(name);
 
-        const contact = document.createElement("p");
-        contact.textContent = [member.email, member.phone, member.membership]
+        const summary = document.createElement("p");
+        summary.textContent = [member.document, member.plan]
             .filter(Boolean)
             .join(" · ");
-        details.append(contact);
+        details.append(summary);
 
         const removeButton = document.createElement("button");
         removeButton.className = "button button-quiet";
@@ -64,7 +64,7 @@ async function loadMembers() {
         renderMembers(members);
     } catch {
         membersCount.textContent = "";
-        showMessage("No se pudieron cargar los socios. Inténtalo de nuevo.", "Error al cargar socios");
+        showMessage("No pudimos conectar con el servidor");
     }
 }
 
@@ -72,6 +72,8 @@ memberForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const submitButton = memberForm.querySelector("[type=submit]");
+    if (submitButton.disabled) return;
+
     const formData = new FormData(memberForm);
     const member = Object.fromEntries(formData.entries());
 
@@ -81,7 +83,7 @@ memberForm.addEventListener("submit", async (event) => {
         memberForm.reset();
         await loadMembers();
     } catch {
-        showMessage("No se pudo inscribir al socio. Inténtalo de nuevo.", "Error al inscribir socio");
+        showMessage("No pudimos conectar con el servidor");
     } finally {
         submitButton.disabled = false;
     }
@@ -96,7 +98,7 @@ membersList.addEventListener("click", async (event) => {
         await deleteMember(removeButton.dataset.memberId);
         await loadMembers();
     } catch {
-        showMessage("No se pudo eliminar al socio. Inténtalo de nuevo.", "Error al eliminar socio");
+        showMessage("No pudimos conectar con el servidor");
     }
 });
 

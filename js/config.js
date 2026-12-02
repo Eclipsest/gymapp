@@ -1,1 +1,1 @@
-export const API_URL = "http://localhost:3000/api/members";
+export const API_URL = "http://localhost:3000/members";
